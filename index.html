@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MeetMind - A powerful AI-driven meeting management web app">
+    <title>MeetMind | Dashboard</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="logo-text">MeetMind</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="material-symbols-rounded">dashboard</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-rounded">calendar_today</span>
+                    Meetings
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-rounded">add_circle</span>
+                    New Meeting
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-symbols-rounded">chat</span>
+                    Chat
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="gemini-badge">
+                    <span class="material-symbols-rounded badge-icon">auto_awesome</span>
+                    Powered by OpenRouter
+                </div>
+                <button class="btn-icon" id="settings-btn" title="Settings">
+                    <span class="material-symbols-rounded">settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <h1 class="page-title" id="page-title">Dashboard</h1>
+                <button class="btn-primary" id="btn-new-meeting">
+                    <span class="material-symbols-rounded">add</span>
+                    New Meeting
+                </button>
+            </header>
+
+            <!-- API Error Banner -->
+            <div class="api-error-banner hidden" id="api-error-banner">
+                <span class="material-symbols-rounded">error</span>
+                <span id="api-error-msg">OpenRouter API error. Check your API key in Settings.</span>
+                <button class="api-error-close" id="api-error-close" title="Dismiss">&times;</button>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="content-area" id="dashboard-view">
+                <h2 class="welcome-text">Good morning, let's review your meetings</h2>
+
+                <!-- Stat Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="material-symbols-rounded">groups</span>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">0</span>
+                            <span class="stat-label">Total Meetings</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="material-symbols-rounded">schedule</span>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">0h</span>
+                            <span class="stat-label">Hours Saved</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <span class="material-symbols-rounded">description</span>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">0</span>
+                            <span class="stat-label">Summaries Generated</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Meetings -->
+                <section class="recent-meetings">
+                    <div class="section-header">
+                        <h3>Recent Meetings</h3>
+                    </div>
+                    
+                    <div class="card meetings-card">
+                        <!-- Empty State -->
+                        <div class="empty-state">
+                            <div class="empty-illustration">
+                                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="60" cy="60" r="60" fill="#161B27"/>
+                                    <path d="M45 40H75C80.5228 40 85 44.4772 85 50V75C85 80.5228 80.5228 85 75 85H45C39.4772 85 35 80.5228 35 75V50C35 44.4772 39.4772 40 45 40Z" stroke="#1E2740" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M45 55H75" stroke="#1E2740" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M45 65H65" stroke="#1E2740" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="60" cy="60" r="25" fill="#0D1117" stroke="#1E2740" stroke-width="4"/>
+                                    <path d="M55 60L65 50" stroke="#00D4AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M65 60L55 50" stroke="#00D4AA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <p class="empty-text">No meetings yet. <a href="#" class="empty-link">Create your first one &rarr;</a></p>
+                        </div>
+
+                        <!-- Table structure (hidden initially since empty state is showing) -->
+                        <table class="meetings-table hidden">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <!-- New Meeting Content -->
+            <div class="content-area hidden" id="new-meeting-view">
+                <div class="split-layout">
+                    <!-- Form side -->
+                    <div class="form-column card">
+                        <div class="form-group">
+                            <label for="meeting-title">Meeting Title</label>
+                            <input type="text" id="meeting-title" placeholder="e.g. Q3 Roadmap Planning" class="input-dark">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="meeting-date">Date</label>
+                                <input type="date" id="meeting-date" class="input-dark">
+                            </div>
+                            <div class="form-group">
+                                <label for="meeting-duration">Duration (mins)</label>
+                                <input type="number" id="meeting-duration" placeholder="60" class="input-dark">
+                            </div>
+                        </div>
+                        <div class="transcript-tabs-container">
+                            <div class="transcript-tabs" id="transcript-tabs">
+                                <button class="tab-pill" data-tab="meeting-link" id="tab-btn-link">Meeting Link</button>
+                                <button class="tab-pill active" data-tab="live-record" id="tab-btn-live">Live Record</button>
+                                <button class="tab-pill" data-tab="paste-transcript" id="tab-btn-paste">Paste Transcript</button>
+                                <button class="tab-pill" data-tab="upload-file" id="tab-btn-upload">Upload File</button>
+                            </div>
+                            
+                            <div class="tab-content hidden" id="tab-meeting-link">
+                                <!-- STEP 1: Link Input Form -->
+                                <div id="link-step-1" class="bot-step-container">
+                                    <div class="bot-input-wrapper">
+                                        <input type="text" id="bot-url-input" class="input-dark input-large" placeholder="Paste your Google Meet or Zoom link...">
+                                        <div id="bot-platform-badge" class="platform-badge hidden"></div>
+                                    </div>
+                                    <div id="bot-url-error" class="bot-error hidden">Please enter a valid meeting link</div>
+                                    
+                                    <div class="bot-hint-pills">
+                                        <span class="hint-pill hint-meet">Google Meet</span>
+                                        <span class="hint-pill hint-zoom">Zoom</span>
+                                    </div>
+                                    
+                                    <button class="btn-primary full-width" id="btn-send-bot">
+                                        <span class="material-symbols-rounded">smart_toy</span>
+                                        Send MeetBot
+                                    </button>
+                                </div>
+                                
+                                <div id="link-step-placeholder" class="hidden" style="text-align:center; padding: 3rem 1rem; color:var(--text-muted);">
+                                    <span class="material-symbols-rounded" style="font-size:3rem; opacity:0.5; margin-bottom:1rem;">smart_toy</span>
+                                    <p>MeetBot session is active in the right panel.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-content active" id="tab-live-record">
+                                <div id="speech-warning" class="speech-warning hidden">
+                                    <span class="material-symbols-rounded">warning</span>
+                                    Live recording requires Chrome or Edge browser.
+                                </div>
+                                <div class="live-record-ui" id="live-record-ui">
+                                    <div class="mic-container">
+                                        <button class="mic-btn" id="mic-btn">
+                                            <span class="material-symbols-rounded">mic</span>
+                                        </button>
+                                        <div class="mic-ring" id="mic-ring"></div>
+                                    </div>
+                                    
+                                    <div class="record-state-info">
+                                        <div class="record-status" id="record-status">Click to start recording</div>
+                                        <div class="record-timer" id="record-timer">00:00</div>
+                                    </div>
+                                    
+                                    <div class="waveform hidden" id="waveform">
+                                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                    </div>
+                                    
+                                    <div class="live-transcript-box" id="live-transcript-box">
+                                        <span id="transcript-final"></span><span id="transcript-interim"></span><span class="cursor hidden" id="transcript-cursor"></span>
+                                    </div>
+                                    
+                                    <div class="live-actions">
+                                        <button class="btn-outline btn-small" id="btn-clear-transcript">Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-content hidden" id="tab-paste-transcript">
+                                <textarea id="meeting-transcript" placeholder="Paste your meeting transcript here..." class="textarea-large input-dark"></textarea>
+                            </div>
+
+                            <div class="tab-content hidden" id="tab-upload-file">
+                                <div class="upload-dropzone" id="upload-dropzone">
+                                    <div class="upload-icon-wrapper">
+                                        <span class="material-symbols-rounded">cloud_upload</span>
+                                    </div>
+                                    <h3 class="upload-heading">Drag & drop your meeting file here</h3>
+                                    <p class="upload-hint">Supports MP4, MP3, WAV, M4A, WebM</p>
+                                    <p class="upload-link">or <button class="btn-text" id="upload-browse-link">Browse Files</button></p>
+                                    <input type="file" id="upload-file-input" class="hidden" accept="audio/*,video/*,.mp4,.mp3,.wav,.m4a,.webm">
+                                </div>
+                                
+                                <div class="upload-preview hidden" id="upload-preview">
+                                    <div class="preview-card">
+                                        <div class="preview-icon">
+                                            <span class="material-symbols-rounded">audio_file</span>
+                                        </div>
+                                        <div class="preview-info">
+                                            <h4 id="preview-filename">recording.mp4</h4>
+                                            <p id="preview-filesize">0 MB</p>
+                                        </div>
+                                        <button class="btn-icon" id="btn-remove-file" title="Remove file">
+                                            <span class="material-symbols-rounded" style="color:var(--text-secondary);">close</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="upload-size-note muted-text">Max file size: 20MB</div>
+                                <div class="upload-error hidden" id="upload-error-msg"></div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label for="summary-language">Summary Language</label>
+                            <select id="summary-language" class="input-dark">
+                                <option value="English" selected>English</option>
+                                <option value="Hindi">Hindi — हिन्दी</option>
+                                <option value="Spanish">Spanish — Español</option>
+                                <option value="French">French — Français</option>
+                                <option value="German">German — Deutsch</option>
+                                <option value="Arabic">Arabic — العربية</option>
+                                <option value="Chinese">Chinese — 中文</option>
+                                <option value="Japanese">Japanese — 日本語</option>
+                                <option value="Portuguese">Portuguese — Português</option>
+                                <option value="Tamil">Tamil — தமிழ்</option>
+                                <option value="Telugu">Telugu — తెలుగు</option>
+                                <option value="Kannada">Kannada — ಕನ್ನಡ</option>
+                            </select>
+                        </div>
+                        <button class="btn-generate" id="btn-generate-summary">
+                            <span class="material-symbols-rounded" id="generate-btn-icon">auto_awesome</span>
+                            <span id="generate-btn-label">Generate Summary</span>
+                        </button>
+                    </div>
+                    
+                    <!-- AI Panel side -->
+                    <div class="ai-panel card">
+                        
+                        <!-- STEP 2: BOT JOINING ANIMATION -->
+                        <div id="bot-joining-screen" class="bot-screen hidden page-transition">
+                            <div class="bot-particle-bg"></div>
+                            <div class="bot-avatar-container">
+                                <div class="bot-avatar-ring"></div>
+                                <div class="bot-avatar-inner">
+                                    <span class="material-symbols-rounded bot-icon-large">smart_toy</span>
+                                </div>
+                            </div>
+                            <h3 class="bot-main-heading">MeetBot is joining your meeting...</h3>
+                            <p id="bot-subtitle-platform" class="muted-text">Connecting...</p>
+                            
+                            <ul class="bot-status-list">
+                                <li id="bot-status-1" class="bot-status-item">
+                                    <span class="status-icon"><span class="material-symbols-rounded" style="font-size:18px;">hourglass_empty</span></span>
+                                    <span>Authenticating MeetBot...</span>
+                                </li>
+                                <li id="bot-status-2" class="bot-status-item hidden">
+                                    <span class="status-icon"><span class="material-symbols-rounded" style="font-size:18px;">hourglass_empty</span></span>
+                                    <span>Joining meeting room...</span>
+                                </li>
+                                <li id="bot-status-3" class="bot-status-item hidden">
+                                    <span class="status-icon"><span class="status-dot pulsing"></span></span>
+                                    <span>Listening and transcribing...</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- STEP 3: BOT ACTIVE SCREEN -->
+                        <div id="bot-active-screen" class="bot-screen hidden page-transition">
+                            <div class="bot-live-badge">
+                                <span class="status-dot pulsing" style="background:#00E676;"></span>
+                                <span>MeetBot is active in your meeting</span>
+                            </div>
+                            
+                            <div class="bot-link-card">
+                                <span id="bot-active-link-display" class="bot-link-text"></span>
+                                <span class="material-symbols-rounded bot-copy-icon">content_copy</span>
+                            </div>
+                            
+                            <div class="info-card bot-info-card">
+                                <h4>Your meeting is being transcribed</h4>
+                                <p class="muted-text">MeetBot is listening to your meeting. When your meeting ends, your transcript will be ready. You can also manually paste the transcript below if you have it.</p>
+                            </div>
+                            
+                            <div class="bot-transcript-section">
+                                <label for="bot-transcript">Paste transcript when ready</label>
+                                <textarea id="bot-transcript" class="textarea-large input-dark" placeholder="Meeting transcript..."></textarea>
+                            </div>
+                            
+                            <button class="btn-primary full-width bot-generate-btn" id="btn-bot-generate-summary">
+                                <span class="material-symbols-rounded">auto_awesome</span>
+                                Generate Summary
+                            </button>
+                            
+                            <button class="btn-text" id="btn-end-botSession">End Bot Session</button>
+                        </div>
+                        
+                        <div id="ai-placeholder" class="ai-placeholder">
+                            <span class="material-symbols-rounded ai-placeholder-icon">insights</span>
+                            <p>Generate a summary to see insights here.</p>
+                        </div>
+                        
+                        <div id="ai-loading" class="ai-loading hidden">
+                            <div id="standard-loader">
+                                <div class="skeleton-pulse skel-title"></div>
+                                <div class="skeleton-pulse skel-line"></div>
+                                <div class="skeleton-pulse skel-line"></div>
+                                <div class="skeleton-pulse skel-box"></div>
+                                <p class="loading-text">OpenRouter is analyzing the transcript...</p>
+                            </div>
+                            
+                            <div id="multi-step-loader" class="hidden">
+                                <div class="step-progress">
+                                    <div class="progress-step active" id="step-upload">
+                                        <span class="material-symbols-rounded icon-spin step-icon" id="icon-step-upload">sync</span>
+                                        <span>Preparing file for OpenRouter...</span>
+                                    </div>
+                                    <div class="progress-step" id="step-analyze">
+                                        <span class="material-symbols-rounded step-icon" id="icon-step-analyze">more_horiz</span>
+                                        <span>Analyzing audio/video...</span>
+                                    </div>
+                                    <div class="progress-step" id="step-generate">
+                                        <span class="material-symbols-rounded step-icon" id="icon-step-generate">more_horiz</span>
+                                        <span>Generating summary...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ai-results" class="ai-results hidden">
+                            <div class="result-header">
+                                <h3>AI Summary</h3>
+                                <div class="sentiment-badge" id="sentiment-badge"></div>
+                            </div>
+                            
+                            <div id="ai-lang-badge-container" class="hidden" style="margin-bottom: 1.5rem;">
+                                <div class="bot-live-badge" style="display:inline-flex; align-items:center; gap:8px; background:var(--bg-nav); color:var(--text-secondary); padding:6px 12px; border-radius:12px; font-weight:500; font-size:0.85rem; border:1px solid var(--border-color); margin-bottom: 8px;">
+                                    <span class="material-symbols-rounded" style="font-size:16px;">language</span>
+                                    <span id="ai-lang-text">Summary generated in language</span>
+                                </div>
+                                <div style="margin-left: 4px;">
+                                    <button class="btn-text" id="btn-regen-lang" style="font-size:0.8rem; color:var(--accent-teal);">Regenerate in a different language &rarr;</button>
+                                </div>
+                            </div>
+                            
+                            <div class="quote-card tldr-card">
+                                <span class="material-symbols-rounded quote-icon">format_quote</span>
+                                <p id="result-tldr"></p>
+                            </div>
+
+                            <div class="result-section">
+                                <h4>Key Points</h4>
+                                <ul id="result-keypoints" class="teal-list"></ul>
+                            </div>
+
+                            <div class="result-section">
+                                <h4>Decisions</h4>
+                                <ul id="result-decisions" class="check-list"></ul>
+                            </div>
+
+                            <div class="result-section">
+                                <h4>Action Items</h4>
+                                <table class="action-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Task</th>
+                                            <th>Owner</th>
+                                            <th>Deadline</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="result-actions">
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="actions-footer">
+                                <button class="btn-primary" id="btn-save-meeting">
+                                    <span class="material-symbols-rounded">save</span>
+                                    Save Meeting
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Meetings List View -->
+            <div class="content-area hidden" id="meetings-list-view">
+                <div class="list-controls">
+                    <div class="search-wrap">
+                        <span class="material-symbols-rounded">search</span>
+                        <input type="text" id="search-meetings" placeholder="Search meetings..." class="input-dark">
+                    </div>
+                    <select id="sort-meetings" class="input-dark select-dark">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+                
+                <div class="meetings-grid" id="meetings-grid">
+                    <!-- Cards injected here via JS -->
+                </div>
+
+                <div class="empty-state hidden" id="meetings-list-empty">
+                    <div class="empty-illustration">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="60" r="60" fill="#161B27"/>
+                            <path d="M45 40H75C80.5228 40 85 44.4772 85 50V75C85 80.5228 80.5228 85 75 85H45C39.4772 85 35 80.5228 35 75V50C35 44.4772 39.4772 40 45 40Z" stroke="#1E2740" stroke-width="4" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="empty-text">No meetings match your search.</p>
+                </div>
+            </div>
+
+            <!-- Meeting Detail View -->
+            <div class="content-area hidden" id="meeting-detail-view">
+                <div class="breadcrumb" id="detail-breadcrumb">
+                    Dashboard &rsaquo; Meetings &rsaquo; <span>Detail</span>
+                </div>
+
+                <div class="detail-hero">
+                    <h2 id="detail-title">Meeting Title</h2>
+                    <div class="detail-badges">
+                        <span class="badge detail-date" id="detail-date"><span class="material-symbols-rounded">calendar_today</span> <span class="val"></span></span>
+                        <span class="badge detail-duration" id="detail-duration"><span class="material-symbols-rounded">schedule</span> <span class="val"></span></span>
+                        <span class="badge detail-language hidden" id="detail-language" style="background:var(--bg-nav); border:1px solid var(--border-color);"><span class="val"></span></span>
+                        <span class="sentiment-badge" id="detail-sentiment"></span>
+                    </div>
+                </div>
+
+                <div class="detail-cards">
+                    <div class="quote-card tldr-card">
+                        <span class="material-symbols-rounded quote-icon">format_quote</span>
+                        <p id="detail-tldr"></p>
+                    </div>
+
+                    <div class="split-layout">
+                        <div class="card p-24">
+                            <div class="result-section">
+                                <h4>Key Points</h4>
+                                <ul id="detail-keypoints" class="teal-list"></ul>
+                            </div>
+                        </div>
+                        <div class="card p-24">
+                            <div class="result-section">
+                                <h4>Decisions</h4>
+                                <ul id="detail-decisions" class="check-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board for Action Items -->
+                    <div class="card p-24 kanban-container">
+                        <h4>Action Items</h4>
+                        <div class="kanban-board">
+                            <div class="kanban-col">
+                                <div class="kanban-col-header">To Do <span class="kanban-count" id="count-todo">0</span></div>
+                                <div class="kanban-items" id="kanban-todo"></div>
+                            </div>
+                            <div class="kanban-col">
+                                <div class="kanban-col-header">In Progress <span class="kanban-count">0</span></div>
+                                <div class="kanban-items" id="kanban-inprogress"></div>
+                            </div>
+                            <div class="kanban-col">
+                                <div class="kanban-col-header">Done <span class="kanban-count">0</span></div>
+                                <div class="kanban-items" id="kanban-done"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- detail-cards end -->
+
+                <div class="detail-actions">
+                    <button class="btn-generate full-width large-btn" id="btn-start-chat" style="margin-bottom: 12px;">
+                        <span class="material-symbols-rounded">chat</span>
+                        Start Chat about this meeting
+                    </button>
+                    <button class="btn-outline full-width" id="btn-generate-email" style="color:var(--accent-teal); border-color:var(--accent-teal); margin-bottom: 12px;">
+                        <span class="material-symbols-rounded">mail</span>
+                        Generate Follow-up Email
+                    </button>
+                    <button class="btn-outline" id="btn-export-summary">
+                        <span class="material-symbols-rounded">content_copy</span>
+                        Export Summary
+                    </button>
+                </div>
+            </div>
+            <!-- Chat View -->
+            <div class="content-area hidden chat-content-area" id="chat-view">
+                <div class="chat-layout">
+                    <!-- Left panel: meeting selector -->
+                    <aside class="chat-meetings-panel">
+                        <div class="chat-panel-header">
+                            <span class="material-symbols-rounded">forum</span>
+                            <span>Select a Meeting</span>
+                        </div>
+                        <div class="chat-meetings-list" id="chat-meetings-list">
+                            <!-- Items rendered by JS -->
+                        </div>
+                        <div class="chat-meetings-empty hidden" id="chat-meetings-empty">
+                            <span class="material-symbols-rounded" style="font-size:36px;opacity:0.3;">calendar_today</span>
+                            <p>No saved meetings yet.</p>
+                        </div>
+                    </aside>
+
+                    <!-- Right panel: chat interface -->
+                    <div class="chat-panel">
+                        <!-- No meeting selected state -->
+                        <div class="chat-no-selection" id="chat-no-selection">
+                            <div class="chat-no-selection-inner">
+                                <div class="chat-gemini-logo-large">
+                                    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="28" cy="28" r="28" fill="rgba(0,212,170,0.08)" stroke="rgba(0,212,170,0.2)" stroke-width="1.5"/>
+                                        <path d="M28 14C28 14 22 20 22 28C22 36 28 42 28 42C28 42 34 36 34 28C34 20 28 14 28 14Z" fill="url(#gemini-grad1)"/>
+                                        <path d="M14 28C14 28 20 22 28 22C36 22 42 28 42 28C42 28 36 34 28 34C20 34 14 28 14 28Z" fill="url(#gemini-grad2)" opacity="0.8"/>
+                                        <defs>
+                                            <linearGradient id="gemini-grad1" x1="22" y1="14" x2="34" y2="42" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#00D4AA"/>
+                                                <stop offset="1" stop-color="#0097FF"/>
+                                            </linearGradient>
+                                            <linearGradient id="gemini-grad2" x1="14" y1="28" x2="42" y2="28" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#00D4AA"/>
+                                                <stop offset="1" stop-color="#A8C7FA"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <h3>Chat with your Meetings</h3>
+                                <p>Select a meeting from the left panel to start an AI-powered conversation about it.</p>
+                            </div>
+                        </div>
+
+                        <!-- Active chat area -->
+                        <div class="chat-active hidden" id="chat-active">
+                            <!-- Chat header with meeting chip -->
+                            <div class="chat-header">
+                                <div class="meeting-chip" id="chat-meeting-chip">
+                                    <span class="chip-dot"></span>
+                                    <span class="chip-title" id="chip-title">Meeting Title</span>
+                                    <span class="chip-date" id="chip-date">Date</span>
+                                </div>
+                                <button class="btn-icon chat-clear-btn" id="chat-clear-btn" title="Clear chat">
+                                    <span class="material-symbols-rounded">restart_alt</span>
+                                </button>
+                            </div>
+
+                            <!-- Message thread -->
+                            <div class="chat-messages" id="chat-messages">
+                                <!-- Messages rendered by JS -->
+                            </div>
+
+                            <!-- Suggested starters -->
+                            <div class="chat-starters" id="chat-starters">
+                                <button class="starter-chip" data-question="What were the key decisions made in this meeting?">What were the key decisions?</button>
+                                <button class="starter-chip" data-question="Who has action items and what are they responsible for?">Who has action items?</button>
+                                <button class="starter-chip" data-question="What was the overall sentiment of this meeting?">What was the overall sentiment?</button>
+                            </div>
+
+                            <!-- Input bar -->
+                            <div class="chat-input-bar">
+                                <input type="text" id="chat-input" class="input-dark chat-input" placeholder="Ask anything about this meeting...">
+                                <button class="chat-send-btn" id="chat-send-btn" title="Send message">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+        <button class="mobile-nav-btn active" data-view="dashboard" id="mob-nav-dashboard">
+            <span class="material-symbols-rounded">dashboard</span>
+            <span>Dashboard</span>
+        </button>
+        <button class="mobile-nav-btn" data-view="meetings-list" id="mob-nav-meetings">
+            <span class="material-symbols-rounded">calendar_today</span>
+            <span>Meetings</span>
+        </button>
+        <button class="mobile-nav-btn" data-view="new-meeting" id="mob-nav-new">
+            <span class="material-symbols-rounded">add_circle</span>
+            <span>New</span>
+        </button>
+        <button class="mobile-nav-btn" data-view="chat" id="mob-nav-chat">
+            <span class="material-symbols-rounded">chat</span>
+            <span>Chat</span>
+        </button>
+    </nav>
+
+    <!-- Error Toast -->
+    <div class="error-toast hidden" id="error-toast">
+        <span class="material-symbols-rounded">error</span>
+        <span id="error-toast-msg">Something went wrong. Please try again.</span>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key">OpenRouter API Key</label>
+                    <input type="password" id="api-key" class="input-dark" placeholder="Paste your OpenRouter API key here...">
+                    <p class="help-text">Get a free key at openrouter.ai/keys — stored locally in your browser.</p>
+                </div>
+                <button class="btn-primary full-width" id="save-settings-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Modal -->
+    <div id="email-modal" class="modal hidden">
+        <div class="modal-content card" style="max-width: 600px; width: 90%;">
+            <div class="modal-header">
+                <h3>Follow-up Email</h3>
+                <button class="close-btn" id="close-email-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row" style="margin-bottom: 12px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="email-from">From</label>
+                        <input type="text" id="email-from" class="input-dark" value="Your Name">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="email-to">To</label>
+                        <input type="text" id="email-to" class="input-dark" placeholder="recipient@example.com">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label for="email-subject">Subject</label>
+                    <input type="text" id="email-subject" class="input-dark" placeholder="Subject line...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-body">Message</label>
+                    
+                    <div id="email-loading" class="hidden">
+                        <div class="skeleton-pulse skel-line" style="height:20px; width:100%; margin-bottom:8px;"></div>
+                        <div class="skeleton-pulse skel-line" style="height:20px; width:90%; margin-bottom:8px;"></div>
+                        <div class="skeleton-pulse skel-line" style="height:20px; width:95%; margin-bottom:8px;"></div>
+                        <p class="muted-text">MeetBot is drafting your email...</p>
+                    </div>
+                    
+                    <textarea id="email-body" class="input-dark" style="min-height: 320px; font-family: monospace; line-height: 1.5; resize: vertical;" placeholder="Email body will appear here..."></textarea>
+                </div>
+                
+                <div style="display:flex; gap:12px; margin-top:20px;">
+                    <button class="btn-primary" id="btn-copy-email-body" style="flex:1;">Copy Email</button>
+                    <button class="btn-outline" id="btn-copy-email-all" style="flex:1;">Copy Subject + Body</button>
+                </div>
+                <p class="muted-text" style="text-align:center; margin-top:12px; margin-bottom: 4px;">Tip: paste directly into Gmail, Outlook, or any email client</p>
+                <div style="text-align:center; margin-top:12px;">
+                    <button class="btn-text" id="btn-save-email">Save to meeting</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
